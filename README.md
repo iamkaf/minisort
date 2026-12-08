@@ -143,7 +143,7 @@ Modrinth and CurseForge offer a combined jar for each Minecraft version, usable
 on all three loaders. Run `just horizontal-jars` to build these jars. For a jar
 targeting a single loader, use [Kaf Maven](https://maven.kaf.sh).
 
-On 26.1.2, 26.2, and 26.3, class names stay the same in the combined jar.
+On 26.1.2, 26.2, 26.3, and 26.4, class names stay the same in the combined jar.
 The 1.21.11 build gives shared classes different names for each loader. If your
 addon or mixin uses Minisort's internals on that version, build against the jar
 for your loader.
