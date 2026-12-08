@@ -11,8 +11,9 @@ import com.iamkaf.minisort.network.MiniSortNetwork;
 import com.iamkaf.minisort.network.TransferContainerPayload.Action;
 import com.iamkaf.minisort.sort.SortMenuPolicy;
 import com.iamkaf.minisort.sort.SortTarget;
-import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
+//? if >=26.4
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 //? if >=1.21.9 {
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -62,15 +63,20 @@ public abstract class AbstractContainerScreenMixin extends Screen implements Min
     @Shadow
     protected int imageWidth;
 
+    //? if >=26.4 {
     @Shadow
+    protected abstract @Nullable SlotWidget getHoveredSlot();
+    //?} else {
+    /*@Shadow
     protected @Nullable Slot hoveredSlot;
+    *///?}
 
-    //? if >=1.21.9 {
-    @Shadow
+    //? if >=1.21.9 && <26.4 {
+    /*@Shadow
     private @Nullable Slot getHoveredSlot(double x, double y) {
         throw new AssertionError();
     }
-    //?} else {
+    *///?} else if <1.21.9 {
     /*@Shadow
     private Slot findSlot(double x, double y) {
         throw new AssertionError();
@@ -152,14 +158,18 @@ public abstract class AbstractContainerScreenMixin extends Screen implements Min
         boolean shiftDown = miniSort$shiftDown();
         for (PlacedButton placed : miniSort$buttons) {
             placed.button().setPosition(leftPos + placed.x(), topPos + placed.y());
-            placed.button().visible = placed.shown().visible(shiftDown);
+            placed.button().show(placed.shown().visible(shiftDown));
         }
     }
 
     //? if >=1.21.9 {
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void miniSort$middleClickSort(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> callback) {
-        if (event.button() == MIDDLE_MOUSE_BUTTON && miniSort$middleClick(getHoveredSlot(event.x(), event.y()))) {
+        //? if >=26.4
+        Slot slot = miniSort$hoveredSlot();
+        //? if <26.4
+        /*Slot slot = getHoveredSlot(event.x(), event.y());*/
+        if (event.button() == MIDDLE_MOUSE_BUTTON && miniSort$middleClick(slot)) {
             callback.setReturnValue(true);
         }
     }
@@ -216,7 +226,7 @@ public abstract class AbstractContainerScreenMixin extends Screen implements Min
                 || !miniSort$canSort()) {
             return false;
         }
-        Slot slot = hoveredSlot;
+        Slot slot = miniSort$hoveredSlot();
         boolean storage = miniSort$storage();
         if (slot != null ? slot.container == player.getInventory() : !storage) {
             miniSort$sort(SortTarget.INVENTORY);
@@ -233,12 +243,23 @@ public abstract class AbstractContainerScreenMixin extends Screen implements Min
     public List<Rect2i> miniSort$buttonAreas() {
         List<Rect2i> areas = new ArrayList<>();
         for (PlacedButton placed : miniSort$buttons) {
-            AbstractButton button = placed.button();
-            if (button.visible) {
+            ShiftClickButton button = placed.button();
+            if (button.shown()) {
                 areas.add(new Rect2i(button.getX(), button.getY(), button.getWidth(), button.getHeight()));
             }
         }
         return areas;
+    }
+
+    /** The slot under the mouse pointer, if any. */
+    @Unique
+    private @Nullable Slot miniSort$hoveredSlot() {
+        //? if >=26.4 {
+        SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+        //?} else {
+        /*return hoveredSlot;
+        *///?}
     }
 
     /** Whether this screen is storage Minisort acts on, unless the player turned it off for this menu. */

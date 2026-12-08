@@ -62,12 +62,17 @@ public final class ShiftClickButton extends ImageButton {
     }
     *///?}
 
-    //? if >=26.1 {
+    //? if >=26.4 {
     @Override
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, MiniSort.resource(sprite()), getX(), getY(), width, height);
+    }
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, MiniSort.resource(sprite()), getX(), getY(), width, height);
     }
-    //?} else if >=1.21.11 {
+    *///?} else if >=1.21.11 {
     /*@Override
     public void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, MiniSort.resource(sprite()), getX(), getY(), width, height);
@@ -78,6 +83,15 @@ public final class ShiftClickButton extends ImageButton {
         graphics.blitSprite(MiniSort.resource(sprite()), getX(), getY(), width, height);
     }
     *///?}
+
+    // AbstractWidget.visible is protected from 26.4, and older versions have no accessors for it.
+    public boolean shown() {
+        return visible;
+    }
+
+    public void show(boolean shown) {
+        visible = shown;
+    }
 
     private void hideTooltip() {
         tooltipHidden = true;
@@ -92,7 +106,11 @@ public final class ShiftClickButton extends ImageButton {
             setTooltip(tooltip);
         }
         String base = "button/" + ClientConfig.buttonStyle().id() + "/" + glyph;
-        if (!isHoveredOrFocused()) {
+        //? if >=26.4
+        boolean highlighted = isHighlighted();
+        //? if <26.4
+        /*boolean highlighted = isHoveredOrFocused();*/
+        if (!highlighted) {
             hoverStart = -1;
             return base;
         }

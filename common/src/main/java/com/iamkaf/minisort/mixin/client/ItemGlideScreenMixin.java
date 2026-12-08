@@ -10,9 +10,14 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
 /*import net.minecraft.client.gui.GuiGraphics;
 *///?}
+//? if >=26.4 {
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+//?}
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -21,7 +26,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Draws the slots Minisort moved on their way to their new positions; {@link ItemGlide} decides what moves. A moving slot is
@@ -32,8 +39,8 @@ public abstract class ItemGlideScreenMixin {
     @Shadow
     protected AbstractContainerMenu menu;
 
-    //? if >=1.21.11 {
-    // Moving slots draw after the resting ones, so a glide passes over the items it crosses.
+    //? if >=1.21.11 && <26.4 {
+    /*// Moving slots draw after the resting ones, so a glide passes over the items it crosses.
     @Unique
     private final List<Slot> miniSort$moving = new ArrayList<>();
     @Unique
@@ -41,10 +48,52 @@ public abstract class ItemGlideScreenMixin {
     // A screen that draws its own slots never reaches the replay, so its moving slots slide in place instead.
     @Unique
     private boolean miniSort$inPlace;
-    //?}
+    *///?}
 
-    //? if >=26.1 {
+    //? if >=26.4 {
     @Shadow
+    @Final
+    private List<SlotGroup> slotGroups;
+
+    @Inject(method = "extractContents", at = @At("HEAD"))
+    private void miniSort$glideFrame(GuiGraphicsExtractor graphics, CallbackInfo callback) {
+        ItemGlide.frame(menu);
+    }
+
+    // Moving slots sit out the vanilla pass and draw after it, so a glide passes over the items it crosses.
+    @WrapMethod(method = "extractSlots")
+    private void miniSort$glideSlots(GuiGraphicsExtractor graphics, Operation<Void> original) {
+        Map<SlotWidget, ItemGlide.Offset> moving = new LinkedHashMap<>();
+        for (SlotGroup group : slotGroups) {
+            for (SlotWidget widget : group.children()) {
+                ItemGlide.Offset offset = widget.slot().isActive() && widget.isVisible() ? ItemGlide.offset(widget.slot()) : null;
+                if (offset != null) {
+                    widget.setVisible(false);
+                    moving.put(widget, offset);
+                }
+            }
+        }
+        try {
+            original.call(graphics);
+        } finally {
+            moving.keySet().forEach(widget -> widget.setVisible(true));
+        }
+        moving.forEach((widget, offset) -> {
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(offset.x(), offset.y());
+            widget.extractRenderState(graphics);
+            graphics.pose().popMatrix();
+        });
+        for (ItemGlide.Ghost ghost : ItemGlide.ghosts()) {
+            ItemGlide.Offset offset = ItemGlide.ghostOffset(ghost);
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(offset.x(), offset.y());
+            graphics.item(ghost.item(), ghost.to().x, ghost.to().y);
+            graphics.pose().popMatrix();
+        }
+    }
+    //?} else if >=26.1 {
+    /*@Shadow
     protected abstract void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY);
 
     @Inject(method = "extractContents", at = @At("HEAD"))
@@ -89,7 +138,7 @@ public abstract class ItemGlideScreenMixin {
             graphics.pose().popMatrix();
         }
     }
-    //?} else if >=1.21.11 {
+    *///?} else if >=1.21.11 {
     /*@Shadow
     protected abstract void renderSlot(GuiGraphics graphics, Slot slot, int mouseX, int mouseY);
 
@@ -165,8 +214,8 @@ public abstract class ItemGlideScreenMixin {
     }
     *///?}
 
-    //? if >=1.21.11 {
-    @Unique
+    //? if >=1.21.11 && <26.4 {
+    /*@Unique
     private void miniSort$startFrame() {
         if (!miniSort$moving.isEmpty()) {
             miniSort$inPlace = true;
@@ -174,5 +223,5 @@ public abstract class ItemGlideScreenMixin {
         }
         ItemGlide.frame(menu);
     }
-    //?}
+    *///?}
 }
