@@ -196,3 +196,34 @@ mods = [
   "maven:com.iamkaf.teakit:teakit-neoforge:0.19.0+26.3",
   "maven:com.iamkaf.teakit:teakit-playerdriver-neoforge:0.19.0+26.3",
 ]
+
+[[instance]]
+name = "26.4-fabric"
+minecraft = "26.4"
+loader = "fabric"
+loader_version = "0.20.1"
+sides = ["client", "server"]
+server_properties = { online-mode = "false", enforce-secure-profile = "false", white-list = "false", server-port = "25592" }
+mods = [
+  "./build/libs/horizontal/26.4/minisort-multiloader-1.0.1+26.4.jar",
+  "maven:net.fabricmc.fabric-api:fabric-api:0.169.2+26.4",
+  "maven:com.iamkaf.amber:amber-fabric:11.7.1+26.4",
+  "maven:com.iamkaf.konfig:konfig-fabric:0.10.3+26.4",
+  "maven:com.iamkaf.teakit:teakit-fabric:0.19.2+26.4",
+  "maven:com.iamkaf.teakit:teakit-playerdriver-fabric:0.19.2+26.4",
+]
+
+[[instance]]
+name = "26.4-neoforge"
+minecraft = "26.4"
+loader = "neoforge"
+loader_version = "26.4.0.0-beta"
+sides = ["client", "server"]
+server_properties = { online-mode = "false", enforce-secure-profile = "false", white-list = "false", server-port = "25592" }
+mods = [
+  "./build/libs/horizontal/26.4/minisort-multiloader-1.0.1+26.4.jar",
+  "maven:com.iamkaf.amber:amber-neoforge:11.7.1+26.4",
+  "maven:com.iamkaf.konfig:konfig-neoforge:0.10.3+26.4",
+  "maven:com.iamkaf.teakit:teakit-neoforge:0.19.2+26.4",
+  "maven:com.iamkaf.teakit:teakit-playerdriver-neoforge:0.19.2+26.4",
+]
