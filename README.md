@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Minecraft-1.21.11,_26.1.2,_26.2,_26.3-4ade80.svg?logo=lu:Pickaxe&amp;variant=secondary&amp;mode=dark" /><img alt="Minecraft 1.21.11, 26.1.2, 26.2, and 26.3" src="https://shieldcn.dev/badge/Minecraft-1.21.11,_26.1.2,_26.2,_26.3-4ade80.svg?logo=lu:Pickaxe&amp;variant=secondary&amp;mode=light" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Minecraft-1.21.11,_26.1.2,_26.2,_26.3,_26.4-4ade80.svg?logo=lu:Pickaxe&amp;variant=secondary&amp;mode=dark" /><img alt="Minecraft 1.21.11, 26.1.2, 26.2, 26.3, and 26.4" src="https://shieldcn.dev/badge/Minecraft-1.21.11,_26.1.2,_26.2,_26.3,_26.4-4ade80.svg?logo=lu:Pickaxe&amp;variant=secondary&amp;mode=light" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Loaders-Fabric,_Forge,_NeoForge-5cd2ff.svg?logo=lu:Layers&amp;variant=secondary&amp;mode=dark" /><img alt="Fabric, Forge, and NeoForge" src="https://shieldcn.dev/badge/Loaders-Fabric,_Forge,_NeoForge-5cd2ff.svg?logo=lu:Layers&amp;variant=secondary&amp;mode=light" /></picture>
   <a href="https://modrinth.com/mod/amber"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Requires-Amber-ebb134.svg?logo=lu:Gem&amp;variant=secondary&amp;mode=dark" /><img alt="Requires Amber" src="https://shieldcn.dev/badge/Requires-Amber-ebb134.svg?logo=lu:Gem&amp;variant=secondary&amp;mode=light" /></picture></a>
   <a href="https://modrinth.com/mod/konfig"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Requires-Konfig-a78bfa.svg?logo=lu:Settings2&amp;variant=secondary&amp;mode=dark" /><img alt="Requires Konfig" src="https://shieldcn.dev/badge/Requires-Konfig-a78bfa.svg?logo=lu:Settings2&amp;variant=secondary&amp;mode=light" /></picture></a>
@@ -135,7 +135,7 @@ Open Minisort's settings from your mod list. On Fabric, install [Mod Menu](https
 
 You'll need Minisort, [Amber](https://modrinth.com/mod/amber), and [Konfig](https://modrinth.com/mod/konfig) on both your client and the server. For Fabric, also install [Fabric API](https://modrinth.com/mod/fabric-api). Sorting, transfers, and hand refill run on the server. If a server doesn't have Minisort, you can join it, but the buttons won't appear.
 
-Choose the download for your Minecraft version: 1.21.11, 26.1.2, 26.2, or 26.3. It works with Fabric, Forge, and NeoForge. Older Minecraft versions are planned too.
+Choose the download for your Minecraft version: 1.21.11, 26.1.2, 26.2, 26.3, or 26.4. It works with Fabric, Forge, and NeoForge. Older Minecraft versions are planned too.
 
 ## Building jars and using Minisort in addons
 
