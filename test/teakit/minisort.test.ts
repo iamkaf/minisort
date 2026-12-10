@@ -545,6 +545,8 @@ async function prepareRefill(ctx: TeaKitTestContext) {
   await ctx.commands.batch([
     "/gamemode survival @s",
     "/clear @s",
+    // Items dropped by the previous test would land in the freshly emptied hand.
+    "/kill @e[type=minecraft:item]",
     "/fill -2 79 -2 2 79 2 minecraft:stone",
     "/fill -2 80 -2 2 84 2 minecraft:air",
     "/tp @s 0.5 81 -0.5 0 45",
